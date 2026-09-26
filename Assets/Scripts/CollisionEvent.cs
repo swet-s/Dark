@@ -12,7 +12,7 @@ public class CollisionEvent : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            FindObjectOfType<AudioCreater>().PlayEquip();
+            FindAnyObjectByType<AudioCreater>().PlayEquip();
             OnTrigger.Invoke();
             Debug.Log("gg");
             if (destroy)

@@ -21,7 +21,7 @@ public class portal : MonoBehaviour
         {
             if (LevelEnd)
             {
-                FindObjectOfType<AudioCreater>().PlayEnlighten();
+                FindAnyObjectByType<AudioCreater>().PlayEnlighten();
                 StartCoroutine(NextLevel());
             }
             else

@@ -12,6 +12,7 @@ public class EndGame : MonoBehaviour
     bool timerHasStared = false;
 
     public GameObject[] toBeDisable;
+    [SerializeField] GameObject finalCanvasPrefab;
     private void Awake()
     {
         SimpleAds.InitialiseAds();
@@ -38,8 +39,7 @@ public class EndGame : MonoBehaviour
         foreach (GameObject disable in toBeDisable)
             disable.SetActive(false);
 
-        GameObject goodBye = Resources.Load<GameObject>("FinalCanvas");
-        GameObject panel = Instantiate(goodBye);
+        GameObject panel = Instantiate(finalCanvasPrefab);
         back = panel.GetComponentInChildren<Button>();
         back.onClick.AddListener(() => { Back(); });
         timer = panel.GetComponentInChildren<TextMeshProUGUI>();
@@ -53,8 +53,8 @@ public class EndGame : MonoBehaviour
 
    public void Back()
     {
-        FindObjectOfType<AudioCreater>().PlayClick();
-        FindObjectOfType<AudioCreater>().ResumeTheme();
+        FindAnyObjectByType<AudioCreater>().PlayClick();
+        FindAnyObjectByType<AudioCreater>().ResumeTheme();
         if (PlayerPrefs.GetInt("levelReached") < SceneManager.GetActiveScene().buildIndex-1)
             PlayerPrefs.SetInt("levelReached", SceneManager.GetActiveScene().buildIndex-1);
         SimpleAds.RequestInterstitial();

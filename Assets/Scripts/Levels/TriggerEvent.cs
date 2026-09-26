@@ -9,7 +9,7 @@ public class TriggerEvent : MonoBehaviour
     public void PlayEquip()
     {
         if (audible)
-        FindObjectOfType<AudioCreater>().PlayEquip();
+        FindAnyObjectByType<AudioCreater>().PlayEquip();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

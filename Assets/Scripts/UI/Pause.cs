@@ -10,7 +10,7 @@ public class Pause : MonoBehaviour
 
     private void OnEnable()
     {
-        FindObjectOfType<AudioCreater>().PlayClick();
+        FindAnyObjectByType<AudioCreater>().PlayClick();
     }
     private void Start()
     {
@@ -27,7 +27,7 @@ public class Pause : MonoBehaviour
         if (GameIsPaused == false)
         {
             pauseButton.interactable = false;
-            FindObjectOfType<AudioCreater>().PauseTheme2();
+            FindAnyObjectByType<AudioCreater>().PauseTheme2();
             Time.timeScale = 0f;
             GameIsPaused = true;
         }
@@ -35,7 +35,7 @@ public class Pause : MonoBehaviour
     
     public void ClickSound()
     {
-        FindObjectOfType<AudioCreater>().PlayClick();
+        FindAnyObjectByType<AudioCreater>().PlayClick();
     }
 
     public void Resume()
@@ -43,7 +43,7 @@ public class Pause : MonoBehaviour
         if (GameIsPaused)
         {
             pauseButton.interactable = true;
-            FindObjectOfType<AudioCreater>().ResumeTheme2();
+            FindAnyObjectByType<AudioCreater>().ResumeTheme2();
             Time.timeScale = 1f;
             GameIsPaused = false;
         }
@@ -52,16 +52,16 @@ public class Pause : MonoBehaviour
 
     public void BackToMenu()
     {
-        FindObjectOfType<AudioCreater>().PlayClick();
+        FindAnyObjectByType<AudioCreater>().PlayClick();
         Resume();
-        FindObjectOfType<AudioCreater>().ResumeTheme();
+        FindAnyObjectByType<AudioCreater>().ResumeTheme();
         SceneManager.LoadScene(1);
     }
     public void BackToAllLevels()
     {
-        FindObjectOfType<AudioCreater>().PlayClick();
+        FindAnyObjectByType<AudioCreater>().PlayClick();
         Resume();
-        FindObjectOfType<AudioCreater>().ResumeTheme();
+        FindAnyObjectByType<AudioCreater>().ResumeTheme();
         SceneManager.LoadScene(2);
     }
 

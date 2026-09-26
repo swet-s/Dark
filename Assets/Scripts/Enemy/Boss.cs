@@ -54,7 +54,7 @@ public class Boss : MonoBehaviour
         OnDamageEvent.Invoke();
         animator.SetTrigger("Damaging");
         rb.AddForce(impulse*-50);
-        FindObjectOfType<AudioCreater>().PlayPain();
+        FindAnyObjectByType<AudioCreater>().PlayPain();
         pain++;
         
     }
@@ -83,7 +83,7 @@ public class Boss : MonoBehaviour
 
     void Update()
     {
-        Pius1 pius= FindObjectOfType<Pius1>();
+        Pius1 pius= FindAnyObjectByType<Pius1>();
         if (pius)
         {
             pius.transform.SetParent(hold.transform);
@@ -130,7 +130,7 @@ public class Boss : MonoBehaviour
         // Part of Logic
 
         StartCoroutine(SlideFadeIntro());
-        FindObjectOfType<AudioCreater>().PlayFadeIn();
+        FindAnyObjectByType<AudioCreater>().PlayFadeIn();
         yield return new WaitForSeconds(1f);
         Spit();
         myCollider.enabled = true;
@@ -153,7 +153,7 @@ public class Boss : MonoBehaviour
         }
         myCollider.enabled = false;
         rb.gravityScale = 0;
-        FindObjectOfType<AudioCreater>().PlayFadeOut();
+        FindAnyObjectByType<AudioCreater>().PlayFadeOut();
         GetComponent<SpriteRenderer>().material = fade;
         StartCoroutine(SlideFade());
 
@@ -214,7 +214,7 @@ public class Boss : MonoBehaviour
         {
             Flip();
         }
-        rb.velocity = new Vector2(transform.right.x * -speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(transform.right.x * -speed, rb.linearVelocity.y);
     }
     #endregion
 

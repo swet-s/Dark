@@ -13,11 +13,12 @@ public class AllLevels : MonoBehaviour
     public Text lives;
     public Text livesTimer;
     public Button[] levelButtons;
+    [SerializeField] GameObject levelCompleteMarker;
     private int ammoCount;
 
     void Start ()
     {
-        FindObjectOfType<AudioCreater>().PauseTheme(true);
+        FindAnyObjectByType<AudioCreater>().PauseTheme(true);
         money.text = "<color=#3A6C41>M</color>  " + PlayerPrefs.GetInt("TotalCoin", 0);
         lives.text = PlayerPrefs.GetString("Lives", "OOOOO");
         ammoCount = PlayerPrefs.GetInt("TotalAmmo", 30);
@@ -50,8 +51,7 @@ public class AllLevels : MonoBehaviour
             }
             if (i < levelReached - 1)
             {
-                GameObject done = Resources.Load<GameObject>("image");
-                GameObject done1 = Instantiate(done);
+                GameObject done1 = Instantiate(levelCompleteMarker);
                 done1.transform.SetParent(levelButtons[i].transform);
                 done1.GetComponent<RectTransform>().localPosition = new Vector3(20, -12, 0);
                 done1.GetComponent<RectTransform>().localScale = new Vector3(1, 1);
@@ -67,7 +67,7 @@ public class AllLevels : MonoBehaviour
             PlayerPrefs.SetString("Lives", "OOOOO");
             PlayerPrefs.SetInt("Health", 100);
             lives.text = PlayerPrefs.GetString("Lives");
-            FindObjectOfType<FadeTrigger>().Fade();
+            FindAnyObjectByType<FadeTrigger>().Fade();
             if (ammoCount == 0)
             {
                 AmmoMenu.gameObject.SetActive(true);
@@ -90,7 +90,7 @@ public class AllLevels : MonoBehaviour
         int coin = PlayerPrefs.GetInt("TotalCoin", 0);
         if (coin >= 100)
         {
-            FindObjectOfType<FadeTrigger>().Fade();
+            FindAnyObjectByType<FadeTrigger>().Fade();
             if (ammoCount == 0)
             {
                 AmmoMenu.gameObject.SetActive(true);
@@ -123,7 +123,7 @@ public class AllLevels : MonoBehaviour
         int coin = PlayerPrefs.GetInt("TotalCoin", 0);
         if (coin >= 30)
         {
-            FindObjectOfType<FadeTrigger>().Fade();
+            FindAnyObjectByType<FadeTrigger>().Fade();
             LevelMenu.gameObject.SetActive(true);
             AmmoMenu.gameObject.SetActive(false);
             coin -= 30;
@@ -177,7 +177,7 @@ public class AllLevels : MonoBehaviour
     public void Level(int levelindex)
     {
         SceneManager.LoadScene(levelindex + 2);
-        AudioCreater theme2 = FindObjectOfType<AudioCreater>();
+        AudioCreater theme2 = FindAnyObjectByType<AudioCreater>();
         if (theme2)
         {
             theme2.PlayTheme2();

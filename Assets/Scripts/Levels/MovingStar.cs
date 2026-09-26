@@ -17,7 +17,7 @@ public class MovingStar : MonoBehaviour
     void Update()
     {
 
-        rb.velocity = temp_vel;
+        rb.linearVelocity = temp_vel;
         if (completed)
         { 
             completed = false;

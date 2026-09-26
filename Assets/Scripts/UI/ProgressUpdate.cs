@@ -10,12 +10,12 @@ public class ProgressUpdate : MonoBehaviour
     public bool TestMode = false;
     public bool useNewGrad = false;
     public Gradient gradient;
+    [SerializeField] GameObject barCanvasPrefab;
     Slider slider;
     ProgressBar bar;
     void Awake()
     {
-        GameObject canvas = Resources.Load<GameObject>("BarCanvas");
-        GameObject clone = Instantiate(canvas);
+        GameObject clone = Instantiate(barCanvasPrefab);
         slider = clone.GetComponentInChildren<Slider>();
         bar = clone.GetComponentInChildren<ProgressBar>();
         bar.handle.sprite = sprite;

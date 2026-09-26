@@ -7,6 +7,7 @@ using UnityEngine.Events;
 public class Health : MonoBehaviour
 {
     public int health = 100;
+    [SerializeField] GameObject dieMessagePrefab;
     ScoreManager player;
 
     void Start()
@@ -31,9 +32,8 @@ public class Health : MonoBehaviour
         if (health <= 0)
         {
             OnDie.Invoke();
-            GameObject canvas = Resources.Load<GameObject>("DieMessage");
             DisableShoot();
-            Instantiate(canvas);
+            Instantiate(dieMessagePrefab);
             health = 0;
             Timer.RecordTime();
         }
@@ -65,7 +65,7 @@ public class Health : MonoBehaviour
     IEnumerator Die()
     {
         yield return new WaitForSeconds(2);
-        FindObjectOfType<AudioCreater>().ResumeTheme();
+        FindAnyObjectByType<AudioCreater>().ResumeTheme();
         SceneManager.LoadScene(2);
     }
 

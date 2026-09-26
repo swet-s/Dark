@@ -1,11 +1,11 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Experimental.Rendering.Universal;
+
 
 public class BackLIght : MonoBehaviour
 {
-    public Light2D global;
+    public UnityEngine.Rendering.Universal.Light2D global;
     public Vector3 clock;
     float currentTime = 0f;
     public enum CMY {White, Cyan, Megenta, Yellow};
@@ -14,7 +14,7 @@ public class BackLIght : MonoBehaviour
 
     void Start()
     {
-        global = GetComponent<Light2D>();
+        global = GetComponent<UnityEngine.Rendering.Universal.Light2D>();
     }
 
     // Update is called once per frame

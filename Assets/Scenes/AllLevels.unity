@@ -2448,6 +2448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0c883da03fcc4a4f90c78ddfa8c2a51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  levelCompleteMarker: {fileID: 2996134570292259715, guid: 230a88026576b4e418fcc89c963da887, type: 3}
   LevelMenu: {fileID: 2144813565}
   ShopMenu: {fileID: 1970620427}
   AmmoMenu: {fileID: 1188712503}

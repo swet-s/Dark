@@ -96,12 +96,12 @@ public class AdsManager : MonoBehaviour
 
     public void HandleRewardedAdOpening(object sender, EventArgs args)
     {
-        FindObjectOfType<AudioCreater>().PauseTheme();
+        FindAnyObjectByType<AudioCreater>().PauseTheme();
     }
 
     public void HandleRewardedAdClosed(object sender, EventArgs args)
     {
-        FindObjectOfType<AudioCreater>().PauseTheme(true);
+        FindAnyObjectByType<AudioCreater>().PauseTheme(true);
         loadingAd.SetActive(false);
     }
 

@@ -26,13 +26,15 @@ public class GunManager : MonoBehaviour
     bool notDone = true;
 
     public GameObject shootCanvas;
+    [SerializeField] GameObject sparkPrefab;
+    [SerializeField] GameObject shootCanvasPrefab;
+    [SerializeField] GameObject gunPrefab;
 
     private void Awake()
     {
-        spark = Resources.Load<GameObject>("Spark");
-        GameObject canvas = Resources.Load<GameObject>("ShootCanvas");
-        miniGun  = Resources.Load<GameObject>("GunPref");
-        shootCanvas = Instantiate(canvas);
+        spark = sparkPrefab;
+        miniGun = gunPrefab;
+        shootCanvas = Instantiate(shootCanvasPrefab);
         fireButton = shootCanvas.GetComponentInChildren<Button>();
         firejoy = shootCanvas.GetComponentInChildren<Joystick>();
 
@@ -107,7 +109,7 @@ public class GunManager : MonoBehaviour
             Gun gun = gunObject.GetComponent<Gun>();
             if (gun.equip.enabled)
             {
-                FindObjectOfType<AudioCreater>().PlayShot();
+                FindAnyObjectByType<AudioCreater>().PlayShot();
                 ScoreManager bulletcount = gun.equip.player.GetComponent<ScoreManager>();
                 GameObject sparkclone;
 
