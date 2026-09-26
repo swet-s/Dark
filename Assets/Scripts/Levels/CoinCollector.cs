@@ -10,7 +10,7 @@ public class CoinCollector : MonoBehaviour
         {
             ScoreManager coincount = collision.GetComponent<ScoreManager>();
             Destroy(gameObject);
-            FindObjectOfType<AudioCreater>().PlayCoin();
+            FindAnyObjectByType<AudioCreater>().PlayCoin();
             coincount.UpdateCoin();
         }
         

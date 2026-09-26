@@ -18,9 +18,9 @@ public class DynamicPlank : MonoBehaviour
     void Update()
     {
         if (isVertical)
-        rb.velocity = transform.up * -speed;
+        rb.linearVelocity = transform.up * -speed;
         else
-        rb.velocity = transform.right * -speed;
+        rb.linearVelocity = transform.right * -speed;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

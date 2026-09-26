@@ -23,12 +23,12 @@ public class Falling : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         player.position = position;
-        player.GetComponent<Rigidbody2D>().velocity = new Vector2(0, 0);
+        player.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 0);
 
         if(CameraFlow)
         {
             CameraFlow.position = resetPos;
-            player.GetComponent<Rigidbody2D>().velocity = new Vector2(0, 0);
+            player.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 0);
         }
     }
 

@@ -21,7 +21,7 @@ public class Damage : MonoBehaviour
     IEnumerator IdleAgain()
     {
         yield return new WaitForSeconds(0.1f);
-        FindObjectOfType<AudioCreater>().PlayAhh();
+        FindAnyObjectByType<AudioCreater>().PlayAhh();
         damage.SetBool("damaging", true);
         gameObject.layer = 13;
         yield return new WaitForSeconds(1);

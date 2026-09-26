@@ -1,23 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public static class PlayerSprite 
 {
-    public  static void ChangeSprite(GameObject player, int index)
+    public static void ChangeSprite(GameObject player, int index, Sprite normal, Sprite blue, Sprite bow)
     {
-        Sprite player0 = Resources.Load<Sprite>("Player_01");
-        Sprite player1 = Resources.Load<Sprite>("Player1");
-        Sprite player2 = Resources.Load<Sprite>("Player2");
+        Sprite chosen = normal;
         if (index == 1)
-            player.GetComponent<SpriteRenderer>().sprite = player1;
+            chosen = blue;
         else if (index == 2)
-        {
-            player.GetComponent<SpriteRenderer>().sprite = player2;
-            
-        }
-        else
-            player.GetComponent<SpriteRenderer>().sprite = player0;
+            chosen = bow;
+
+        if (chosen != null)
+            player.GetComponent<SpriteRenderer>().sprite = chosen;
     }
 
 }

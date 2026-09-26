@@ -32,14 +32,14 @@ public class Pius1 : MonoBehaviour
 
     public void MoveSimple()
     {
-        rb.velocity = new Vector2(transform.right.x * -speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(transform.right.x * -speed, rb.linearVelocity.y);
     }
 
 
     public void MoveTowardPlayer()
     {
         LookAtPlayer();
-        rb.velocity = new Vector2(transform.right.x * -speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(transform.right.x * -speed, rb.linearVelocity.y);
     }
 
     public void LookAtPlayer()
