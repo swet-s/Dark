@@ -26,6 +26,10 @@
 # Visual Studio cache directory
 .vs/
 
+# macOS Finder metadata
+.DS_Store
+._*
+
 # Gradle cache directory
 .gradle/
 

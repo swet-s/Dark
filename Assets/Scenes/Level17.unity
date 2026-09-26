@@ -747,11 +747,32 @@ PolygonCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 150329475}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -793,6 +814,7 @@ PolygonCollider2D:
       - {x: 0.5471079, y: 0.23719302}
       - {x: 0.5336312, y: -1.5902616}
       - {x: 0.935, y: -1.5999999}
+  m_UseDelaunayMesh: 0
 --- !u!212 &150329477
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1634,11 +1656,32 @@ PolygonCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 302875089}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -1680,6 +1723,7 @@ PolygonCollider2D:
       - {x: 0.5471079, y: 0.23719302}
       - {x: 0.5336312, y: -1.5902616}
       - {x: 0.935, y: -1.5999999}
+  m_UseDelaunayMesh: 0
 --- !u!212 &302875091
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -4076,11 +4120,32 @@ PolygonCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 675707425}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -4173,6 +4238,7 @@ PolygonCollider2D:
       - {x: 1.525, y: 0.81}
       - {x: 1.525, y: 0.48}
       - {x: 0.84499997, y: 0.48}
+  m_UseDelaunayMesh: 0
 --- !u!212 &675707427
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9662,11 +9728,32 @@ PolygonCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627478702}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -9720,6 +9807,7 @@ PolygonCollider2D:
       - {x: 0.255, y: 0.19999999}
       - {x: 0.255, y: -0.14}
       - {x: -0.235, y: -0.14}
+  m_UseDelaunayMesh: 0
 --- !u!212 &1627478704
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -11248,11 +11336,32 @@ PolygonCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1797861464}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -11343,6 +11452,7 @@ PolygonCollider2D:
       - {x: -0.875, y: -0.38}
       - {x: -0.8761724, y: -0.33554384}
       - {x: -0.6235339, y: -0.17999993}
+  m_UseDelaunayMesh: 0
 --- !u!212 &1797861466
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -11544,7 +11654,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d1ffabbc6b6aa04897965285fb91d8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dieMessagePrefab: {fileID: 1091670937479791536, guid: 1bc09dbd8c42dce479ac334f748b1401, type: 3}
+  dieMessagePrefab: {fileID: 1091670937711517687, guid: 1bc09dbd8c42dce479ac334f748b1401, type: 3}
   health: 100
   OnDie:
     m_PersistentCalls:
@@ -11592,8 +11702,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4779dfaf824cf3a428279eb8a85bdfb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sparkPrefab: {fileID: 5186216299914650812, guid: daef70a8328ad78419c527e7fac3a51f, type: 3}
-  shootCanvasPrefab: {fileID: 2354355377582102281, guid: 629871697a5d7244a967f812fd5f7c88, type: 3}
+  sparkPrefab: {fileID: 5186216300893588816, guid: daef70a8328ad78419c527e7fac3a51f, type: 3}
+  shootCanvasPrefab: {fileID: 6025666190837140523, guid: 629871697a5d7244a967f812fd5f7c88, type: 3}
   gunPrefab: {fileID: 186928343911466686, guid: 5f89f1d0939609c4ca1a161e795b06d6, type: 3}
   currentlyEquipedGun: {fileID: 0}
   hasAGun: 1
@@ -11676,7 +11786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38bbf72fcac78da4285700cd5b70246c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvasPrefab: {fileID: 617129491636390911, guid: 2a6fea0c340076546874174f65f1d8f6, type: 3}
+  canvasPrefab: {fileID: 6025666190837140523, guid: 2a6fea0c340076546874174f65f1d8f6, type: 3}
   bowPrefab: {fileID: 8608778918555712628, guid: 46b56e15fc200604dae879038225c4cf, type: 3}
   divePrefab: {fileID: 2832962741176646030, guid: ad88bf74f8e8d3847927b5fbec987670, type: 3}
   normalPlayerSprite: {fileID: 21300000, guid: 25b744c8e48a0a64694498ec7274620a, type: 3}
@@ -12277,11 +12387,32 @@ PolygonCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1897146666}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -12350,6 +12481,7 @@ PolygonCollider2D:
       - {x: 0.13, y: -0.17}
       - {x: -0.13, y: -0.17}
       - {x: -0.13, y: -0.16}
+  m_UseDelaunayMesh: 0
 --- !u!212 &1897146668
 SpriteRenderer:
   m_ObjectHideFlags: 0
