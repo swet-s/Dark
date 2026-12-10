@@ -21,11 +21,11 @@ public class Damage : MonoBehaviour
     IEnumerator IdleAgain()
     {
         yield return new WaitForSeconds(0.1f);
-        FindAnyObjectByType<AudioCreater>().PlayAhh();
+        AudioCreater.Instance.PlayAhh();
         damage.SetBool("damaging", true);
-        gameObject.layer = 13;
+        gameObject.layer = Layers.Invincible;
         yield return new WaitForSeconds(1);
-        gameObject.layer = 9;
+        gameObject.layer = Layers.Player;
         damage.SetBool("damaging", false);
     }
 }

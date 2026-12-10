@@ -21,7 +21,7 @@ public class ColorPlat : MonoBehaviour
         {
             coll.isTrigger = false;
         }
-        else if (myColor == RGB.Green && global.lightcolor == BackLIght.CMY.Megenta)
+        else if (myColor == RGB.Green && global.lightcolor == BackLIght.CMY.Magenta)
         {
             coll.isTrigger = false;
         }

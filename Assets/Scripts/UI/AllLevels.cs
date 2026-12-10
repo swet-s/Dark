@@ -18,7 +18,7 @@ public class AllLevels : MonoBehaviour
 
     void Start ()
     {
-        FindAnyObjectByType<AudioCreater>().PauseTheme(true);
+        AudioCreater.Instance.PauseTheme(true);
         money.text = "<color=#3A6C41>M</color>  " + PlayerPrefs.GetInt("TotalCoin", 0);
         lives.text = PlayerPrefs.GetString("Lives", "OOOOO");
         ammoCount = PlayerPrefs.GetInt("TotalAmmo", 30);
@@ -168,7 +168,7 @@ public class AllLevels : MonoBehaviour
 
         public void BacktoMenu()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(SceneIndex.Menu);
     }
     public void Quitgame()
     {
@@ -176,8 +176,8 @@ public class AllLevels : MonoBehaviour
     }
     public void Level(int levelindex)
     {
-        SceneManager.LoadScene(levelindex + 2);
-        AudioCreater theme2 = FindAnyObjectByType<AudioCreater>();
+        SceneManager.LoadScene(levelindex + SceneIndex.LevelOffset);
+        AudioCreater theme2 = AudioCreater.Instance;
         if (theme2)
         {
             theme2.PlayTheme2();

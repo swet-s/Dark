@@ -16,8 +16,10 @@ public class FindLight : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         OnTrigger.Invoke();
-        FindAnyObjectByType<AudioCreater>().PlayEquip();
-        Rigidbody2D player = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        AudioCreater.Instance.PlayEquip();
+        Rigidbody2D player = collision.attachedRigidbody;
+        if (player == null || !player.CompareTag("Player"))
+            player = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
         player.linearVelocity = Speed;
     }
 

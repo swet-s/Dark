@@ -40,10 +40,13 @@ public class Boss : MonoBehaviour
     public GameObject hold;
     public Vector2 enrageHealth;
 
+    SpriteRenderer spriteRenderer;
+
     void Start()
     {
-        bossMat = GetComponent<SpriteRenderer>().material;
-        GetComponent<SpriteRenderer>().material = fade;
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        bossMat = spriteRenderer.material;
+        spriteRenderer.material = fade;
         OnStartEvent.Invoke();
         rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -54,45 +57,34 @@ public class Boss : MonoBehaviour
         OnDamageEvent.Invoke();
         animator.SetTrigger("Damaging");
         rb.AddForce(impulse*-50);
-        FindAnyObjectByType<AudioCreater>().PlayPain();
+        AudioCreater.Instance.PlayPain();
         pain++;
         
     }
 
     void Spit()
     {
-        if (isEnraged)
+        GameObject prefab = isEnraged ? pius : isSuperEnraged ? piusPro : null;
+        if (prefab == null)
+            return;
+
+        foreach (Transform spit in spitPoint)
         {
-            foreach (Transform spit in spitPoint)
-            {
-                GameObject kid;
-                kid = Instantiate(pius, spit.position, spit.rotation);
-                kid.transform.SetParent(hold.transform);
-            }
-        }
-        else if (isSuperEnraged)
-        {
-            foreach (Transform spit in spitPoint)
-            {
-                GameObject kid;
-                kid = Instantiate(piusPro, spit.position, spit.rotation);
-                kid.transform.SetParent(hold.transform);
-            }
+            GameObject kid = Instantiate(prefab, spit.position, spit.rotation);
+            kid.transform.SetParent(hold.transform);
+            // Group prefabs (e.g. PiusTrio) hold several Pius: put each one under 'hold'
+            // so they fade and despawn individually with the boss.
+            foreach (Pius1 child in kid.GetComponentsInChildren<Pius1>())
+                child.transform.SetParent(hold.transform);
         }
     }
 
     void Update()
     {
-        Pius1 pius= FindAnyObjectByType<Pius1>();
-        if (pius)
-        {
-            pius.transform.SetParent(hold.transform);
-        }
         float dist = Vector3.Distance(transform.position, player.position);
         if (dist < attackRange)
         {
             animator.SetTrigger("Attacking");
-            Debug.Log("Acc");
         }
         else
         {
@@ -130,12 +122,12 @@ public class Boss : MonoBehaviour
         // Part of Logic
 
         StartCoroutine(SlideFadeIntro());
-        FindAnyObjectByType<AudioCreater>().PlayFadeIn();
+        AudioCreater.Instance.PlayFadeIn();
         yield return new WaitForSeconds(1f);
         Spit();
         myCollider.enabled = true;
         rb.gravityScale = 1;
-        GetComponent<SpriteRenderer>().material = bossMat;
+        spriteRenderer.material = bossMat;
         yield return new WaitForSeconds(IdleTime);
 
         while (currentPos == lastPos)
@@ -153,8 +145,8 @@ public class Boss : MonoBehaviour
         }
         myCollider.enabled = false;
         rb.gravityScale = 0;
-        FindAnyObjectByType<AudioCreater>().PlayFadeOut();
-        GetComponent<SpriteRenderer>().material = fade;
+        AudioCreater.Instance.PlayFadeOut();
+        spriteRenderer.material = fade;
         StartCoroutine(SlideFade());
 
         foreach (Transform kid in hold.transform)
@@ -221,7 +213,7 @@ public class Boss : MonoBehaviour
     #region Damage & Flip
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Player")
+        if (collision.gameObject.CompareTag("Player"))
         {
             Health giveDamage = collision.gameObject.GetComponent<Health>();
             Damage getDamage = collision.gameObject.GetComponent<Damage>();
@@ -232,7 +224,7 @@ public class Boss : MonoBehaviour
             Flip();
         }
 
-        if (collision.gameObject.layer == 14 || collision.gameObject.layer == 11)
+        if (collision.gameObject.layer == Layers.Wall || collision.gameObject.layer == Layers.EnemyCollider)
         {
             Flip();
         }

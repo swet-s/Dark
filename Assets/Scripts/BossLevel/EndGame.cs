@@ -53,12 +53,12 @@ public class EndGame : MonoBehaviour
 
    public void Back()
     {
-        FindAnyObjectByType<AudioCreater>().PlayClick();
-        FindAnyObjectByType<AudioCreater>().ResumeTheme();
+        AudioCreater.Instance.PlayClick();
+        AudioCreater.Instance.ResumeTheme();
         if (PlayerPrefs.GetInt("levelReached") < SceneManager.GetActiveScene().buildIndex-1)
             PlayerPrefs.SetInt("levelReached", SceneManager.GetActiveScene().buildIndex-1);
         SimpleAds.RequestInterstitial();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 18);
+        SceneManager.LoadScene(SceneIndex.AllLevels);
 
     }
 }

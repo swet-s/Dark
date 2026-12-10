@@ -8,7 +8,7 @@ public class BackLIght : MonoBehaviour
     public UnityEngine.Rendering.Universal.Light2D global;
     public Vector3 clock;
     float currentTime = 0f;
-    public enum CMY {White, Cyan, Megenta, Yellow};
+    public enum CMY {White, Cyan, Magenta, Yellow};
     public CMY lightcolor;
     Color wallColor = new Color(1f, 1f, 1f, 1f);
 
@@ -28,7 +28,7 @@ public class BackLIght : MonoBehaviour
         else if (currentTime > clock.x && currentTime < clock.y)
         {
             wallColor = new Color(1f, 0f, 1f, 1f);
-            lightcolor = CMY.Megenta;
+            lightcolor = CMY.Magenta;
         }
         else if (currentTime > clock.y && currentTime < clock.z)
         {

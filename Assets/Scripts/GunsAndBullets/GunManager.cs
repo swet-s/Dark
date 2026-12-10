@@ -109,7 +109,7 @@ public class GunManager : MonoBehaviour
             Gun gun = gunObject.GetComponent<Gun>();
             if (gun.equip.enabled)
             {
-                FindAnyObjectByType<AudioCreater>().PlayShot();
+                AudioCreater.Instance.PlayShot();
                 ScoreManager bulletcount = gun.equip.player.GetComponent<ScoreManager>();
                 GameObject sparkclone;
 

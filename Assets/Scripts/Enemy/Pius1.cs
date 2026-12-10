@@ -66,7 +66,7 @@ public class Pius1 : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Player")
+        if (collision.gameObject.CompareTag("Player"))
         {
             Health giveDamage = collision.gameObject.GetComponent<Health>();
             Damage getDamage = collision.gameObject.GetComponent<Damage>();
@@ -77,7 +77,7 @@ public class Pius1 : MonoBehaviour
             Flip();
         }
 
-        if (collision.gameObject.tag == "Enemy" || collision.gameObject.layer == 14 || collision.gameObject.layer == 11)
+        if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.layer == Layers.Wall || collision.gameObject.layer == Layers.EnemyCollider)
         {
             Flip();
         }
