@@ -9,6 +9,7 @@ public class Health : MonoBehaviour
     public int health = 100;
     [SerializeField] GameObject dieMessagePrefab;
     ScoreManager player;
+    bool isDying = false;
 
     void Start()
     {
@@ -18,7 +19,7 @@ public class Health : MonoBehaviour
 
     void Update()
     {
-        if (health <= 0)
+        if (health <= 0 && !isDying)
         {
             Broke();
         }
@@ -28,6 +29,8 @@ public class Health : MonoBehaviour
 
     public void takeDamage(int damage)
     {
+        if (isDying)
+            return;
         health -= damage;
         if (health <= 0)
         {
@@ -59,14 +62,17 @@ public class Health : MonoBehaviour
 
     public void Broke()
     {
+        if (isDying)
+            return;
+        isDying = true;
         StartCoroutine(Die());
     }
 
     IEnumerator Die()
     {
         yield return new WaitForSeconds(2);
-        FindAnyObjectByType<AudioCreater>().ResumeTheme();
-        SceneManager.LoadScene(2);
+        AudioCreater.Instance.ResumeTheme();
+        SceneManager.LoadScene(SceneIndex.AllLevels);
     }
 
 

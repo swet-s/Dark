@@ -6,6 +6,19 @@ public class AudioCreater : MonoBehaviour
 {
     public AudioManager manager;
 
+    static AudioCreater instance;
+
+    // Cached lookup so callers don't search the whole scene every time a sound plays.
+    public static AudioCreater Instance
+    {
+        get
+        {
+            if (instance == null)
+                instance = FindAnyObjectByType<AudioCreater>();
+            return instance;
+        }
+    }
+
     public void PlayCoin()
     {
         manager.Play("CoinMetal");

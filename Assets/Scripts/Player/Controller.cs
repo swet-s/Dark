@@ -59,7 +59,7 @@ public class Controller : MonoBehaviour
 			lightCircle.color = new Color(0.5f, 0.5f, 0.2f, 1.0f);
 			pointLight.color = new Color(0.5f, 0.5f, 0.2f, 1.0f);
 		}
-		if (playerIndex == 1)
+		else if (playerIndex == 1)
 		{
 			lightCircle.color = new Color(0.2f, 0.3f, 1.0f, 1.0f);
 			pointLight.color = new Color(0.2f, 0.5f, 1.0f, 1.0f);
@@ -89,10 +89,6 @@ public class Controller : MonoBehaviour
 		}
 		if (rb.gravityScale == 0 || isUnderWater)
         {
-			if (movementY != 0f)
-			{
-				rb.linearVelocity = new Vector2(rb.linearVelocity.x, movementY * speed);
-			}
 			rb.linearVelocity = new Vector2(rb.linearVelocity.x, movementY * speed);
 		}
 
@@ -128,7 +124,7 @@ public class Controller : MonoBehaviour
     {
 		if (jumpAvailable)
 		{
-			FindAnyObjectByType<AudioCreater>().PlayJump();
+			AudioCreater.Instance.PlayJump();
 			rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed.y*1.4f);
 			//rb.AddForce(Vector2.up * jumpSpeed.y, ForceMode2D.Impulse);
 			jumpAvailable = false;
@@ -137,9 +133,30 @@ public class Controller : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-		if (collision.gameObject.layer == 8)
+		CheckGrounded(collision);
+	}
+
+	private void OnCollisionStay2D(Collision2D collision)
+	{
+		// Covers landing on a collider we never stopped touching (e.g. one composite tilemap).
+		// Only while not rising, so the frame after a jump can't refill it.
+		if (!jumpAvailable && rb.linearVelocity.y <= 0.01f)
+			CheckGrounded(collision);
+	}
+
+	// Only refill the jump when standing on top of ground, not when touching its side (no wall jumps).
+	void CheckGrounded(Collision2D collision)
+	{
+		if (collision.gameObject.layer != Layers.Ground)
+			return;
+
+		for (int i = 0; i < collision.contactCount; i++)
 		{
-			jumpAvailable = true;
+			if (collision.GetContact(i).normal.y > 0.5f)
+			{
+				jumpAvailable = true;
+				return;
+			}
 		}
 	}
 

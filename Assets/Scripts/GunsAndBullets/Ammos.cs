@@ -10,7 +10,7 @@ public class Ammos : MonoBehaviour
     {
         if (collision.tag == "Player")
         {
-            FindAnyObjectByType<AudioCreater>().PlayReload();
+            AudioCreater.Instance.PlayReload();
             GunManager currentgun = collision.GetComponent<GunManager>();
             currentgun.GetAmmos(ammoCount);
             Destroy(gameObject);

@@ -25,7 +25,7 @@ public class DynamicPlank : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.layer == 8 || collision.gameObject.layer == 14 && flipAvail)
+        if ((collision.gameObject.layer == Layers.Ground || collision.gameObject.layer == Layers.Wall) && flipAvail)
         {
             flipAvail = false;
             if (isVertical)

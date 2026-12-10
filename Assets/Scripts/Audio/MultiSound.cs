@@ -16,6 +16,6 @@ public class MultiSound : MonoBehaviour
 
     void PlaySound()
     {
-        FindAnyObjectByType<AudioCreater>().PlayClick();
+        AudioCreater.Instance.PlayClick();
     }
 }
