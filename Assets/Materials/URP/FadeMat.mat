@@ -42,10 +42,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Intensity: 0.25000003
+    - _Intensity: 0.50999963
     - _Scale: 30
     m_Colors:
     - Color_927C0FE5: {r: 4, g: 1.7735848, b: 1.7735848, a: 0}
+    - White: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &9014453890660521434
