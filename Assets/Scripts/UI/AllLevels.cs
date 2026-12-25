@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -11,7 +12,8 @@ public class AllLevels : MonoBehaviour
     public TextMeshProUGUI noMoreCoin;
     public Text money;
     public Text lives;
-    public Text livesTimer;
+    public TextMeshProUGUI livesTimer;
+    public TextMeshProUGUI ammoTimer;
     public Button[] levelButtons;
     [SerializeField] GameObject levelCompleteMarker;
     private int ammoCount;
@@ -27,7 +29,6 @@ public class AllLevels : MonoBehaviour
         if (lives.text == "")
         {
             LevelMenu.gameObject.SetActive(false);
-            livesTimer.gameObject.SetActive(true);
             ShopMenu.gameObject.SetActive(true);
         }
         else if (ammoCount <= 0)
@@ -62,108 +63,83 @@ public class AllLevels : MonoBehaviour
 
     private void Update()
     {
-        if (PlayerPrefs.GetInt("LivesSorted", 1) == 0)
+        if (ShopMenu.activeSelf)
         {
-            PlayerPrefs.SetString("Lives", "OOOOO");
-            PlayerPrefs.SetInt("Health", 100);
-            lives.text = PlayerPrefs.GetString("Lives");
-            FindAnyObjectByType<FadeTrigger>().Fade();
-            if (ammoCount == 0)
-            {
-                AmmoMenu.gameObject.SetActive(true);
-                ShopMenu.gameObject.SetActive(false);
-            }
-            else
-            {
-                LevelMenu.gameObject.SetActive(true);
-                ShopMenu.gameObject.SetActive(false);
-            }
-
-            livesTimer.gameObject.SetActive(false);
-            PlayerPrefs.SetInt("LivesSorted", 1);
+            if (CountDown(Timer.Lives, livesTimer))
+                RefillLives();
+        }
+        else if (AmmoMenu.activeSelf)
+        {
+            if (CountDown(Timer.Ammo, ammoTimer))
+                RefillAmmo();
         }
     }
 
+    /// <summary>Shows the time left. Returns true once it has run out.</summary>
+    bool CountDown(string timer, TextMeshProUGUI label)
+    {
+        TimeSpan left = Timer.Remaining(timer);
+        int seconds = (int)Math.Ceiling(left.TotalSeconds);
+        label.text = $"<mspace=0.6em>{seconds / 60:00}</mspace>:<mspace=0.6em>{seconds % 60:00}</mspace>";
+        return left == TimeSpan.Zero;
+    }
 
     public void BuyLives()
     {
-        int coin = PlayerPrefs.GetInt("TotalCoin", 0);
-        if (coin >= 100)
-        {
-            FindAnyObjectByType<FadeTrigger>().Fade();
-            if (ammoCount == 0)
-            {
-                AmmoMenu.gameObject.SetActive(true);
-                ShopMenu.gameObject.SetActive(false);
-            }
-            else
-            {
-                LevelMenu.gameObject.SetActive(true);
-                ShopMenu.gameObject.SetActive(false);
-            }
-
-
-            coin -= 100;
-            PlayerPrefs.SetInt("TotalCoin", coin);
-            PlayerPrefs.SetString("Lives", "OOOOO");
-            PlayerPrefs.SetInt("Health", 100);
-            money.text = "<color=#3A6C41>M</color>  " + PlayerPrefs.GetInt("TotalCoin", 0);
-            lives.text = PlayerPrefs.GetString("Lives", "OOOOO");
-        }
-        else
-        {
-            TextMeshProUGUI warningClone = Instantiate(noMoreCoin);
-            UIMethods.PositionUI(warningClone.GetComponent<RectTransform>(), noMoreCoin.GetComponent<RectTransform>(), ShopMenu);
-            warningClone.gameObject.SetActive(true);
-            Destroy(warningClone.gameObject, 2.5f);
-        }
+        if (Pay(100, ShopMenu))
+            RefillLives();
     }
+
     public void BuyAmmo()
     {
-        int coin = PlayerPrefs.GetInt("TotalCoin", 0);
-        if (coin >= 30)
-        {
-            FindAnyObjectByType<FadeTrigger>().Fade();
-            LevelMenu.gameObject.SetActive(true);
-            AmmoMenu.gameObject.SetActive(false);
-            coin -= 30;
-            PlayerPrefs.SetInt("TotalCoin", coin);
-            PlayerPrefs.SetInt("TotalAmmo", 30);
-            money.text = "<color=#3A6C41>M</color>  " + PlayerPrefs.GetInt("TotalCoin", 0);
-        }
-        else
-        {
-            TextMeshProUGUI warningClone = Instantiate(noMoreCoin);
-            UIMethods.PositionUI(warningClone.GetComponent<RectTransform>(), noMoreCoin.GetComponent<RectTransform>(), AmmoMenu);
-            warningClone.gameObject.SetActive(true);
-            Destroy(warningClone.gameObject, 2.5f);
-        }
-    }
-    public void RefillAmmo()
-    {
-        LevelMenu.gameObject.SetActive(true);
-        AmmoMenu.gameObject.SetActive(false);
-        PlayerPrefs.SetInt("TotalAmmo", 30);
-    }
-    public void RefillLives()
-    {
-        if (ammoCount == 0)
-        {
-            AmmoMenu.gameObject.SetActive(true);
-            ShopMenu.gameObject.SetActive(false);
-        }
-        else
-        {
-            LevelMenu.gameObject.SetActive(true);
-            ShopMenu.gameObject.SetActive(false);
-        }
-        PlayerPrefs.SetString("Lives", "OOOOO");
-        PlayerPrefs.SetInt("Health", 100);
-        lives.text = PlayerPrefs.GetString("Lives", "OOOOO");
-        
+        if (Pay(30, AmmoMenu))
+            RefillAmmo();
     }
 
-        public void BacktoMenu()
+    /// <summary>Takes the coins, or shows a warning on the menu if there aren't enough.</summary>
+    bool Pay(int price, GameObject menu)
+    {
+        int coin = PlayerPrefs.GetInt("TotalCoin", 0);
+        if (coin < price)
+        {
+            TextMeshProUGUI warningClone = Instantiate(noMoreCoin);
+            UIMethods.PositionUI(warningClone.GetComponent<RectTransform>(), noMoreCoin.GetComponent<RectTransform>(), menu);
+            warningClone.gameObject.SetActive(true);
+            Destroy(warningClone.gameObject, 2.5f);
+            return false;
+        }
+
+        coin -= price;
+        PlayerPrefs.SetInt("TotalCoin", coin);
+        money.text = "<color=#3A6C41>M</color>  " + coin;
+        return true;
+    }
+
+    void RefillLives()
+    {
+        PlayerPrefs.SetString("Lives", "OOOOO");
+        PlayerPrefs.SetInt("Health", 100);
+        lives.text = "OOOOO";
+
+        FindAnyObjectByType<FadeTrigger>().Fade();
+        ShopMenu.SetActive(false);
+        if (ammoCount <= 0)
+            AmmoMenu.SetActive(true);
+        else
+            LevelMenu.SetActive(true);
+    }
+
+    void RefillAmmo()
+    {
+        ammoCount = 30;
+        PlayerPrefs.SetInt("TotalAmmo", ammoCount);
+
+        FindAnyObjectByType<FadeTrigger>().Fade();
+        AmmoMenu.SetActive(false);
+        LevelMenu.SetActive(true);
+    }
+
+    public void BacktoMenu()
     {
         SceneManager.LoadScene(SceneIndex.Menu);
     }

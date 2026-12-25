@@ -38,7 +38,7 @@ public class Health : MonoBehaviour
             DisableShoot();
             Instantiate(dieMessagePrefab);
             health = 0;
-            Timer.RecordTime();
+            Timer.Begin(Timer.Lives);
         }
     }
 

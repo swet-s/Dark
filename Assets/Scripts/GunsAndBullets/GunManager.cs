@@ -137,6 +137,7 @@ public class GunManager : MonoBehaviour
                 fireButton.enabled = false;
                 firejoy.enabled = false;
                 isShooting = false;
+                Timer.Begin(Timer.Ammo);
                 StartCoroutine("AmmoZero");
             }
         }

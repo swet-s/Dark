@@ -1,51 +1,39 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
+/// <summary>
+/// Counts down to a free refill of lives or ammo. The start time is saved,
+/// so the countdown keeps going while the game is closed.
+/// </summary>
 public static class Timer
 {
-    public static TimeSpan GetTimeSpan()
-    { 
-        return DateTime.Now - GetOldTime();
-    }
+    public const string Lives = "LivesTimer";
+    public const string Ammo = "AmmoTimer";
 
+    static readonly TimeSpan RefillTime = TimeSpan.FromMinutes(10);
 
-
-    public static void RecordTime()
+    public static void Begin(string timer)
     {
-        int year = DateTime.Now.Year;
-        PlayerPrefs.SetInt("Year", year);
-
-        int month = DateTime.Now.Month;
-        PlayerPrefs.SetInt("Month", month);
-
-        int day = DateTime.Now.Day;
-        PlayerPrefs.SetInt("Day", day);
-
-        int hours = DateTime.Now.Hour;
-        PlayerPrefs.SetInt("Hour", hours);
-
-        int mins = DateTime.Now.Minute;
-        PlayerPrefs.SetInt("Minute", mins);
-
-        int sec = DateTime.Now.Second;
-        PlayerPrefs.SetInt("Second", sec);
-
+        PlayerPrefs.SetString(timer, DateTime.UtcNow.Ticks.ToString(CultureInfo.InvariantCulture));
         PlayerPrefs.Save();
     }
 
-    public static DateTime GetOldTime()
+    /// <summary>Time left, or zero when the refill is due or the timer never started.</summary>
+    public static TimeSpan Remaining(string timer)
     {
-        int y = PlayerPrefs.GetInt("Year", DateTime.Now.Year);
-        int mo= PlayerPrefs.GetInt("Month", DateTime.Now.Month);
-        int d = PlayerPrefs.GetInt("Day", DateTime.Now.Day);
-        int h = PlayerPrefs.GetInt("Hour", DateTime.Now.Hour);
-        int m = PlayerPrefs.GetInt("Minute", DateTime.Now.Minute);
-        int s = PlayerPrefs.GetInt("Second", DateTime.Now.Second);
+        if (!long.TryParse(PlayerPrefs.GetString(timer), out long ticks))
+            return TimeSpan.Zero;
 
+        TimeSpan elapsed = DateTime.UtcNow - new DateTime(ticks, DateTimeKind.Utc);
 
-        return new DateTime(y, mo, d, h, m, s);
+        // The device clock was set back. Start over, so the wait is never longer than RefillTime.
+        if (elapsed < TimeSpan.Zero)
+        {
+            Begin(timer);
+            return RefillTime;
+        }
+
+        return elapsed < RefillTime ? RefillTime - elapsed : TimeSpan.Zero;
     }
-
 }
