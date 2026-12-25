@@ -25,7 +25,8 @@ public class DynamicPlank : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if ((collision.gameObject.layer == Layers.Ground || collision.gameObject.layer == Layers.Wall) && flipAvail)
+        // Ground always flips the plank; only walls respect the cooldown. The levels rely on this.
+        if (collision.gameObject.layer == Layers.Ground || (collision.gameObject.layer == Layers.Wall && flipAvail))
         {
             flipAvail = false;
             if (isVertical)

@@ -29,7 +29,7 @@ public static class Timer
         int mins = DateTime.Now.Minute;
         PlayerPrefs.SetInt("Minute", mins);
 
-        int sec = DateTime.Now.Minute;
+        int sec = DateTime.Now.Second;
         PlayerPrefs.SetInt("Second", sec);
 
         PlayerPrefs.Save();

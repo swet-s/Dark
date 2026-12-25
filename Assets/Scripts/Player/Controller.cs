@@ -133,30 +133,10 @@ public class Controller : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-		CheckGrounded(collision);
-	}
-
-	private void OnCollisionStay2D(Collision2D collision)
-	{
-		// Covers landing on a collider we never stopped touching (e.g. one composite tilemap).
-		// Only while not rising, so the frame after a jump can't refill it.
-		if (!jumpAvailable && rb.linearVelocity.y <= 0.01f)
-			CheckGrounded(collision);
-	}
-
-	// Only refill the jump when standing on top of ground, not when touching its side (no wall jumps).
-	void CheckGrounded(Collision2D collision)
-	{
-		if (collision.gameObject.layer != Layers.Ground)
-			return;
-
-		for (int i = 0; i < collision.contactCount; i++)
+		// Any contact with ground refills the jump, sides included. The levels rely on this.
+		if (collision.gameObject.layer == Layers.Ground)
 		{
-			if (collision.GetContact(i).normal.y > 0.5f)
-			{
-				jumpAvailable = true;
-				return;
-			}
+			jumpAvailable = true;
 		}
 	}
 
