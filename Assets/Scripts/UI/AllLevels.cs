@@ -139,15 +139,13 @@ public class AllLevels : MonoBehaviour
             Destroy(warningClone.gameObject, 2.5f);
         }
     }
-    public void WatchVideoForAmmo()
+    public void RefillAmmo()
     {
         LevelMenu.gameObject.SetActive(true);
         AmmoMenu.gameObject.SetActive(false);
         PlayerPrefs.SetInt("TotalAmmo", 30);
-        Debug.Log("Video Watched");
-
     }
-    public void WatchVideo()
+    public void RefillLives()
     {
         if (ammoCount == 0)
         {
@@ -159,7 +157,6 @@ public class AllLevels : MonoBehaviour
             LevelMenu.gameObject.SetActive(true);
             ShopMenu.gameObject.SetActive(false);
         }
-        Debug.Log("Video Watched");
         PlayerPrefs.SetString("Lives", "OOOOO");
         PlayerPrefs.SetInt("Health", 100);
         lives.text = PlayerPrefs.GetString("Lives", "OOOOO");

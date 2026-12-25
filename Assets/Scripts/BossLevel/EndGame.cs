@@ -13,10 +13,6 @@ public class EndGame : MonoBehaviour
 
     public GameObject[] toBeDisable;
     [SerializeField] GameObject finalCanvasPrefab;
-    private void Awake()
-    {
-        SimpleAds.InitialiseAds();
-    }
     public void GameOver()
     {
         StartCoroutine(GoodBye());
@@ -57,7 +53,6 @@ public class EndGame : MonoBehaviour
         AudioCreater.Instance.ResumeTheme();
         if (PlayerPrefs.GetInt("levelReached") < SceneManager.GetActiveScene().buildIndex-1)
             PlayerPrefs.SetInt("levelReached", SceneManager.GetActiveScene().buildIndex-1);
-        SimpleAds.RequestInterstitial();
         SceneManager.LoadScene(SceneIndex.AllLevels);
 
     }

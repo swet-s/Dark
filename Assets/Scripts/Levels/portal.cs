@@ -10,11 +10,6 @@ public class portal : MonoBehaviour
     public float timeDelay = 0f;
     public bool LevelEnd = false;
 
-    private void Start()
-    {
-        SimpleAds.InitialiseAds();
-    }
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.tag == "Player")
@@ -35,8 +30,6 @@ public class portal : MonoBehaviour
        if (PlayerPrefs.GetInt("levelReached") < SceneManager.GetActiveScene().buildIndex-1)
             PlayerPrefs.SetInt("levelReached", SceneManager.GetActiveScene().buildIndex-1);
 
-        if (Random.Range(0, 2) == 0)
-            SimpleAds.RequestInterstitial();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     IEnumerator port()
